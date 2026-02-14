@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-service
+spec:
+  selector:
+    app: mysql
+  ports:
+    - port: 3306
+      targetPort: 3306
+  clusterIP: None # Headless service for StatefulSets (used for internal access)
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: springboot-service
+spec:
+  selector:
+    app: springboot-app
+  ports:
+    - port: 80            # external port exposed via ELB
+      targetPort: 8080    # the port your Spring Boot app is listening on
+  type: LoadBalancer
